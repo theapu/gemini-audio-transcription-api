@@ -1,0 +1,12 @@
+services:
+  gemini-audio-transcription-api:
+    build: .
+    image: gemini-audio-transcription-api
+    container_name: gemini-audio-transcription-api
+    ports:
+      - "8000:8000"
+    environment:
+      - GOOGLE_API_KEY=<Google AI studio api key>
+      - API_BEARER_TOKEN=<set a token>
+      - GEMINI_MODEL_NAME=gemini-2.5-flash
+    restart: unless-stopped
